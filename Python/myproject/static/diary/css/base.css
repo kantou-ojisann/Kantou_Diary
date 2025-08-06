@@ -1,0 +1,47 @@
+body {
+    width: 700px;
+    min-height: 300px;
+    margin-right: auto;
+    margin-left : auto;
+    margin-top: 1.5%;
+    margin-bottom: 1.5%;
+    background-color:#ffffff;
+}
+
+h1 {
+    font-size: 30px;
+    font-size: 3rem;
+    position: relative;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+h1 span {
+    font-size: 18px;
+    font-size: rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.5rem;
+    background-color: #ffffff;
+}
+
+/* 四角形のボタン */
+button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 0; /* 角を丸くしない */
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+

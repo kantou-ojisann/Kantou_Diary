@@ -1,0 +1,17 @@
+{% extends 'base/diary_base.html' %}
+{% block body %}
+
+<p>{{ datetime_now }}</p>
+<br>
+<a href="{% url 'diary:page_list' %}" class="button">■ ページ一覧</a>
+<br>
+<a href="{% url 'diary:page_create' %}" class="button">■ 日記(漢の生き様)を書く</a>
+<br>
+<form action="{% url 'logout' %}" method="post" name="f_logout">
+    {% csrf_token %}
+    <input type="hidden" value="logout">
+    <br>
+    <a href="javascript:f_logout.submit()" class="logout nav-link">Logout</a>
+</form>
+
+{% endblock %}

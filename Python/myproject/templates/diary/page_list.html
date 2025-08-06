@@ -1,0 +1,14 @@
+{% extends 'base/diary_base.html' %}
+{% block body %}
+
+<ul>
+    {% for page in page_list %}
+        <li>{{ page.page_date }}:
+            <a href="{% url 'diary:page_detail' page.id %}">{{ page.title }}</a>
+        </li>
+    {% empty %}
+        <div>日記が1ページも存在せぬ(貴様, 本当に漢なのか？)</div>
+    {% endfor %}
+</ul>
+
+{% endblock %}
