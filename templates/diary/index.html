@@ -1,0 +1,28 @@
+{% extends 'base/diary_base.html' %}
+{% block body %}
+
+<p>{{ datetime_now }}</p>
+<br>
+<a href="{% url 'diary:page_create' %}" class="button">日記(漢の生き様)を書く</a>
+<br>
+<a href="{% url 'diary:page_list' %}" class="button">ページ一覧</a>
+
+{% if page_list %}
+<div>
+    <h2>最新のページ</h2>
+    <ul>
+    {% for page in page_list %}
+        <li><a href="{% url 'diary:page_detail' page.id %}">{{ page.title }}</a> - {{ page.page_date|date:"Y年m月d日" }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<br>
+<form action="{% url 'logout' %}" method="post" name="f_logout">
+    {% csrf_token %}
+    <input type="hidden" value="logout">
+    <a href="javascript:f_logout.submit()" class="logout nav-link">Logout</a>
+</form>
+
+{% endblock %}
